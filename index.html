@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ข้อความถึงเธอ</title>
+
+<style>
+body{
+margin:0;
+font-family:sans-serif;
+text-align:center;
+background:linear-gradient(180deg,#ff7aa2,#ff3d7f);
+color:white;
+overflow-x:hidden;
+}
+
+.container{
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+height:100vh;
+padding:20px;
+}
+
+button{
+border:none;
+padding:12px 22px;
+margin:10px;
+border-radius:30px;
+background:white;
+color:#ff3d7f;
+font-size:16px;
+box-shadow:0 5px 15px rgba(0,0,0,0.2);
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.1);
+}
+
+input{
+padding:10px;
+border-radius:20px;
+border:none;
+margin-top:10px;
+text-align:center;
+}
+
+img{
+width:220px;
+border-radius:20px;
+margin-top:20px;
+box-shadow:0 10px 25px rgba(0,0,0,0.3);
+}
+
+.heart{
+position:fixed;
+bottom:-10px;
+color:#ffb6c1;
+font-size:20px;
+animation:float 6s linear infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(0);opacity:1;}
+100%{transform:translateY(-100vh);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="start">
+<h2>💗 มีข้อความถึงเธอ 💗</h2>
+<button onclick="openMessage()">📩 เปิดอ่านดู</button>
+</div>
+
+<div class="container" id="love" style="display:none;">
+<h3>เค้ารักเธอมากๆ</h3>
+<button onclick="question()">💗 รักเหมือนกัน</button>
+<button onclick="alert('งั้นก็ต้องรักนะ 😝')">🥺 ไม่หรอกมั้ง</button>
+</div>
+
+<div class="container" id="question" style="display:none;">
+<h3>คำถามสำคัญ</h3>
+<p>เราคบกันกี่เดือน/ปี</p>
+<input id="answer" placeholder="พิมพ์คำตอบ">
+<br>
+<button onclick="check()">ตอบ</button>
+</div>
+
+<div class="container" id="result" style="display:none;">
+<h2>เก่งมาก 💗</h2>
+<p>เค้ารักเธอที่สุดเลย</p>
+
+<img src="https://i.imgur.com/3ZQ3Z6C.jpeg">
+
+<p id="time"></p>
+</div>
+
+<audio id="music" autoplay loop>
+<source src="https://cdn.pixabay.com/audio/2022/03/15/audio_5d6c9c1a8b.mp3">
+</audio>
+
+<script>
+
+function openMessage(){
+document.getElementById("start").style.display="none"
+document.getElementById("love").style.display="flex"
+playMusic()
+}
+
+function question(){
+document.getElementById("love").style.display="none"
+document.getElementById("question").style.display="flex"
+}
+
+function check(){
+let ans=document.getElementById("answer").value
+if(ans==="8เดือน"){
+document.getElementById("question").style.display="none"
+document.getElementById("result").style.display="flex"
+}
+else{
+alert("ตอบไม่ถูกนะ ลองใหม่อีกครั้ง 💗")
+}
+}
+
+function playMusic(){
+document.getElementById("music").play()
+}
+
+function updateTime(){
+let start=new Date("2025-07-17")
+let now=new Date()
+
+let diff=now-start
+
+let days=Math.floor(diff/(1000*60*60*24))
+let hours=Math.floor(diff/(1000*60*60)%24)
+let mins=Math.floor(diff/(1000*60)%60)
+
+document.getElementById("time").innerText=
+"💞 เราคบกันมาแล้ว "+days+" วัน "+hours+" ชั่วโมง "+mins+" นาที"
+}
+
+setInterval(updateTime,1000)
+
+function hearts(){
+let heart=document.createElement("div")
+heart.className="heart"
+heart.innerHTML="💗"
+heart.style.left=Math.random()*100+"%"
+heart.style.fontSize=(20+Math.random()*20)+"px"
+document.body.appendChild(heart)
+
+setTimeout(()=>{heart.remove()},6000)
+}
+
+setInterval(hearts,400)
+
+</script>
+
+</body>
+  </html>
